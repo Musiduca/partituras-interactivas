@@ -1,0 +1,57 @@
+A GUÍA MUSICAL · REPRODUTOR UNIVERSAL DE PARTITURAS · V1
+======================================================
+
+PRIMEIRA PROBA (sen instalar nada)
+1. Descomprime todo o ZIP nun mesmo cartafol.
+2. Abre index.html no navegador: carga «Para tocar xuntos», xa sincronizada.
+3. Proba os timbres e volumes independentes, o tempo, o metrónomo e as voces.
+4. Abre editor.html: aparece a mesma partitura como exemplo editable.
+
+EDITOR
+- «Nova partitura»: comezar de cero.
+- Cargar unha imaxe PNG/JPG/WebP e introducir as notas de cada voz, ou importar
+  un MusicXML .musicxml/.xml sen comprimir, con partes de tipo score-partwise.
+- Comproba os compases. A duración escríbese en unidades de negra:
+  Sol4:1 La4:1 | S:2
+  Un silencio é S. Unha corchea dura 0.5. As barras verticais separan compases.
+- Marca cada compás arrastrando un rectángulo que abrangue as voces pertinentes
+  na imaxe. Para o seguinte compás, o editor avanza automaticamente.
+- Exporta a partitura .json. Inclúe a imaxe e todos os datos musicais.
+- No reprodutor, selecciona «Abrir partitura AGM» e carga ese JSON para probalo.
+
+PUBLICAR EN GITHUB PAGES
+1. Sube index.html, editor.html, style.css, core.js, player.js, editor.js,
+   demo.js e a carpeta partituras mantendo a estrutura do ZIP. Non cómpre subir
+   LEEME.txt, pero podes conservalo. Non tes que crear un reprodutor novo
+   cada vez.
+2. Para engadir unha partitura, sobe o JSON exportado á carpeta partituras.
+   Exemplo de nome: para-tocar-xuntos.json.
+3. O reprodutor universal recibe o nome sen extensión:
+   index.html?partitura=para-tocar-xuntos
+4. Na entrada de Blogger, cando teñas o URL real de GitHub Pages, usa un iframe
+   co URL completo do index máis ?partitura=nome-do-json. Por exemplo:
+   <iframe src="URL_REAL_DO_REPRODUTOR/index.html?partitura=para-tocar-xuntos"
+     title="Para tocar xuntos: partitura interactiva" width="100%" height="1100"
+     style="border:0;border-radius:12px;" allow="autoplay" loading="lazy"
+     allowfullscreen></iframe>
+   Substitúe URL_REAL_DO_REPRODUTOR polo enderezo do repositorio publicado.
+   Axusta a altura á partitura. O editor non se incrusta nas entradas.
+   O modo alumnado oculta os controis de carga e edición.
+   Por defecto, sen parámetro, index.html abre o exemplo piloto.
+
+LIMITACIÓNS V1
+- Non hai recoñecemento óptico da imaxe (OMR) aínda.
+- MusicXML sen comprimir score-partwise, compás constante, ata 12 voces e
+  200 compases. A importación non desenvolve signos de repetición/casillas,
+  non interpreta notas de adorno e rexeita ligaduras de prolongación para
+  evitar duracións erróneas. Os compases incompletos complétanse con silencio
+  ao final e avísase; revisa anacruses e os cambios de tempo. Non se admiten
+  percusión sen altura nin acordes con distintos valores na mesma voz.
+  Non se importan .mxl nesta versión.
+- Na marcaxe manual, o cursor avanza proporcionalmente dentro de cada
+  rectángulo de compás; o exemplo ten tamén posicións por corchea.
+- O son xérase en tempo real con Web Audio, con timbres sintetizados.
+  Mantén o volume do navegador/dispositivo nun nivel cómodo.
+- O editor non modifica automaticamente o debuxo da partitura. Se alteras
+  as notas, debes substituír tamén a imaxe para que coincidan.
+- Non se publicou nada en GitHub: o ZIP está preparado para subir.

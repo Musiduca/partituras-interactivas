@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="gl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reprodutor de partituras · A Guía Musical</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<div class="row between teacher-only"><h1>Reprodutor de partituras</h1><a class="button" href="editor.html" target="_blank" rel="noopener">Editor de partituras</a></div>
+<div class="panel white teacher-only"><div class="row between"><div class="file" style="border:0;padding:0;gap:4px"><label for="openFile">Abrir partitura AGM (.json)</label><input id="openFile" type="file" accept=".json,application/json"></div><button id="demo">Cargar exemplo</button></div></div>
+<p id="error" class="notice" role="alert" hidden></p>
+<section class="panel" id="controls" hidden aria-label="Controis do reprodutor">
+  <h2 id="title" style="margin-bottom:8px"></h2>
+  <div class="row">
+    <button id="play" class="primary" type="button">▶ Comezar</button>
+    <label class="toggle"><input id="repeat" type="checkbox"> Repetir</label>
+    <label class="toggle"><input id="metro" type="checkbox" checked> Metrónomo</label>
+    <div id="beats" class="beats" aria-hidden="true"></div>
+    <div class="status" id="status" role="status">Preparados?</div>
+  </div>
+  <div class="grid" style="margin-top:10px">
+    <div class="field"><label for="tempo">Velocidade (negras/min)</label><div class="slider"><input id="tempo" type="range" min="30" max="240" value="80"><output id="tempoOut" for="tempo">80</output></div></div>
+    <div class="field"><label for="master">Volume xeral</label><div class="slider"><input id="master" type="range" min="0" max="100" value="70"><output id="masterOut" for="master">70%</output></div></div>
+  </div>
+  <div id="voiceControls" class="grid grid3" style="margin-top:12px"></div>
+</section>
+<div id="scoreBox" hidden>
+  <div class="scroll-tools"><span id="meterHint" class="hint"></span><button id="zoom">Ampliar partitura</button></div>
+  <div class="score-scroll" id="scroll"><div class="stage" id="stage"><img id="image" alt="Partitura musical"><div class="measure" id="measure" hidden></div><div class="cursor" id="cursor" hidden></div></div></div>
+  <details><summary>Como tocar</summary><p>Escolle as voces que queres escoitar, axusta os timbres e os volumes e preme Comezar. Se desactivas a túa voz, poderás practicala mentres o reprodutor toca as demais.</p><p>Escoitarás a conta de entrada antes do primeiro compás. Cambia a velocidade antes de comezar; podes modificar os timbres, volumes e voces mentres toca. Os timbres son aproximacións sintetizadas.</p></details>
+</div>
+<noscript>Activa JavaScript para que funcione o reprodutor.</noscript>
+</main><script src="core.js"></script><script src="demo.js"></script><script src="player.js"></script></body></html>
