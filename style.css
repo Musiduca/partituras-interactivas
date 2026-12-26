@@ -246,3 +246,33 @@ background-image:repeating-linear-gradient(45deg,#fff1 0 1px,transparent 1px 5px
   #controls .slider,
   #controls .voice-card select{min-height:44px}
 }
+
+/* Guía por voces e piano do reto bimanual. */
+.guide-choice{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:.85rem;font-weight:650}
+.guide-choice select{width:100%;max-width:100%;min-height:36px;padding:5px 8px;font-size:.86rem}
+.guide-note{overflow-wrap:anywhere;line-height:1.2}
+.practice-piano{min-width:500px;max-width:700px;height:176px;touch-action:none;user-select:none;-webkit-user-select:none}
+.practice-piano button{display:flex;justify-content:center;align-items:flex-end;min-height:0;min-width:0;padding:0 0 6px;cursor:pointer;touch-action:none;font-size:inherit;font-weight:650;border-radius:0;gap:0}
+.practice-piano button.piano-white{height:100%;border:0;border-right:1px solid #8c8990;border-radius:0;background-color:#fffefa}
+.practice-piano button.piano-black{border:1px solid #131f27;border-radius:0 0 4px 4px;color:#fff;background-color:#27262c}
+.practice-piano button.active{background-image:none}
+.practice-piano button.left-hand.active{box-shadow:inset 0 0 0 3px #976d27}
+.practice-piano button.right-hand.active{box-shadow:inset 0 0 0 3px #245585}
+.practice-piano button.pressed{box-shadow:inset 0 0 0 4px #304653;filter:brightness(.85)}
+.practice-piano .practice-letter{display:block;font-size:.78rem;font-weight:800;line-height:1.1;margin-top:3px}
+.practice-piano .piano-label{min-width:0;line-height:1.3;padding:4px 0}
+.practice-piano .left-hand:nth-child(5){border-right:1px solid #cfccba}
+.practice-piano .right-hand:nth-child(8){border-left:3px solid #7d827e}
+@media(min-width:850px){.guide-panel:has(#guidePicker:not([hidden])){grid-template-columns: minmax(174px,210px) minmax(0,1fr)}.guide-panel.collapsed:has(#guidePicker:not([hidden])){grid-template-columns:1fr}}
+@media(max-width:470px){.guide-choice{flex:1 1 100%;max-width:100%}.practice-piano{height:146px}.practice-piano .practice-letter{font-size:.72rem}}
+
+/* Piano de dúas voces: as marcas 1 / 2 non dependen só da cor. */
+.combined-piano .piano-white{position:relative}
+.combined-piano .active[data-voice-mark]::after{content:attr(data-voice-mark);position:absolute;bottom:36px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:2;min-width:22px;border-radius:20px;padding:2px 6px;font-size:.72rem;line-height:1.25;font-weight:800;text-align:center;color:#fff;background:#245585;border:1px solid #fff;box-shadow:0 1px 3px #0003}
+.combined-piano .piano-black[data-voice-mark]::after{bottom:22px;font-size:.66rem;padding:2px 4px}
+.combined-piano .guide-v2:not(.guide-v1)[data-voice-mark]::after{background:#855f2d}
+.combined-piano .guide-v1.guide-v2[data-voice-mark]::after{background:#5b527d}
+.combined-piano .guide-v2.active{box-shadow:inset 0 0 0 3px #855f2d}
+.combined-piano .guide-v1.active{box-shadow:inset 0 0 0 3px #245585}
+.combined-piano .guide-v1.guide-v2.active{box-shadow:inset 0 0 0 3px #5b527d}
+@media(max-width:470px){.combined-piano .active[data-voice-mark]::after{bottom:29px;font-size:.65rem;min-width:17px;padding:1px 4px}.combined-piano .piano-black[data-voice-mark]::after{bottom:20px}}

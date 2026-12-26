@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="gl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reprodutor de partituras · A Guía Musical</title><link rel="stylesheet" href="style.css"></head>
+<html lang="gl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reprodutor de partituras · A Guía Musical</title><link rel="stylesheet" href="style.css?v=guia5"></head>
 <body><main>
 <div class="row between teacher-only"><h1>Reprodutor de partituras</h1><a class="button" href="editor.html" target="_blank" rel="noopener">Editor de partituras</a></div>
 <div class="panel white teacher-only"><div class="row between"><div class="file" style="border:0;padding:0;gap:4px"><label for="openFile">Abrir partitura AGM (.json)</label><input id="openFile" type="file" accept=".json,application/json"></div><button id="demo">Cargar exemplo</button></div></div>
@@ -22,6 +22,7 @@
 <section class="panel sky guide-panel" id="guidePanel" hidden aria-label="Guía visual do instrumento">
   <div class="row between guide-head">
     <label class="toggle"><input id="guideToggle" type="checkbox" checked> Mostrar guía visual</label>
+    <label class="guide-choice" id="guidePicker" hidden><span>Seguir</span><select id="guideSelect" aria-label="Voz ou modo da guía"></select></label>
     <strong id="guideNote" class="guide-note" aria-live="off">Preparados?</strong>
   </div>
   <div id="guideBody">
@@ -32,7 +33,7 @@
 <div id="scoreBox" hidden>
   <div class="scroll-tools"><span id="meterHint" class="hint"></span><button id="zoom">Ampliar partitura</button></div>
   <div class="score-scroll" id="scroll"><div class="stage" id="stage"><img id="image" alt="Partitura musical"><div class="measure" id="measure" hidden></div><div class="cursor" id="cursor" hidden></div></div></div>
-  <details><summary>Como tocar</summary><p>Escolle as voces que queres escoitar, axusta os timbres e os volumes e preme Comezar. Se desactivas a túa voz, poderás practicala mentres o reprodutor toca as demais.</p><p>Escoitarás a conta de entrada antes do primeiro compás. Cambia a velocidade antes de comezar; podes modificar os timbres, volumes e voces mentres toca. Os timbres son aproximacións sintetizadas. Nas melodías compatibles dunha soa voz, a guía visual indica a nota, os buratos da frauta ou a tecla ou lámina do instrumento seleccionado.</p></details>
+  <details><summary>Como tocar</summary><p>Escolle as voces que queres escoitar, axusta os timbres e os volumes e preme Comezar. Se desactivas a túa voz, poderás practicala mentres o reprodutor toca as demais.</p><p>Escoitarás a conta de entrada antes do primeiro compás. Cambia a velocidade antes de comezar; podes modificar os timbres, volumes e voces mentres toca. Os timbres son aproximacións sintetizadas. Nas melodías compatibles, a guía visual indica a nota, a posición na frauta ou a tecla ou lámina. Nas partituras de dúas voces, podes seguir unha voz ou as dúas xuntas no piano, coas alturas orixinais. «Piano a dúas mans (voz 2 grave)» permite tocar co teclado, co rato ou cos dedos; só nese modo a segunda voz interprétase unha oitava máis grave para separar as mans.</p></details>
 </div>
 <noscript>Activa JavaScript para que funcione o reprodutor.</noscript>
-</main><script src="core.js"></script><script src="demo.js"></script><script src="player.js"></script></body></html>
+</main><script src="core.js"></script><script src="demo.js"></script><script src="player.js?v=guia5"></script></body></html>
