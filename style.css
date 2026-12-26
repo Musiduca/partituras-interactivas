@@ -49,3 +49,159 @@ background-image:repeating-linear-gradient(45deg,#fff1 0 1px,transparent 1px 5px
 .piano-black.active{box-shadow:inset 0 0 0 2px white,1px 3px 3px #0005;background-image:none}
 @media(min-width:850px){.guide-panel{grid-template-columns:190px minmax(0,1fr);align-items:center}.guide-panel .guide-head{align-content:center;display:grid;gap:4px}.guide-note{text-align:left}.guide-panel.collapsed{grid-template-columns:1fr}.guide-panel.collapsed .guide-head{display:flex}}
 @media(max-width:470px){.guide-panel{padding:7px 10px}.recorder-keys{gap:5px}.recorder-card{width:58px;padding:3px}.xylo-bars{gap:3px;padding:4px 3px}.guide-note{min-width:0}.piano-keys{height:119px;border-width:4px;border-top-width:7px}.piano-label{padding:0 1px}.xylo-bar:before,.xylo-bar:after{width:7px;height:7px}}
+
+/* Controis compactos do reprodutor. Este bloque non afecta o editor nin a guía. */
+#controls{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:8px;
+  padding:10px 12px;
+  margin-bottom:8px;
+  line-height:1.35;
+}
+#controls > h2#title{
+  margin:0!important;
+  font-size:1.15rem;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+#controls > .row{
+  min-width:0;
+  gap:6px 9px;
+}
+#controls #play{
+  min-height:44px;
+  padding:7px 12px;
+}
+#controls .toggle{
+  min-height:44px;
+  font-size:.92rem;
+  gap:4px;
+}
+#controls .toggle input{
+  flex:none;
+  margin:0 2px 0 0;
+}
+#controls .beats{
+  gap:4px;
+}
+#controls .beat{
+  width:15px;
+  height:15px;
+}
+#controls .status{
+  min-width:0;
+  font-size:.92rem;
+  white-space:normal;
+}
+#controls > .grid:not(#voiceControls){
+  margin-top:0!important;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px 10px;
+}
+#controls #voiceControls{
+  margin-top:0!important;
+  grid-template-columns:minmax(0,1fr);
+  gap:6px;
+}
+#controls .field{
+  gap:3px;
+  min-width:0;
+}
+#controls .field label,
+#controls .field .label{
+  font-size:.85rem;
+  line-height:1.25;
+}
+#controls .slider{
+  min-width:0;
+  min-height:40px;
+  padding:3px 6px;
+  gap:4px;
+}
+#controls .slider input[type=range]{
+  width:100%;
+  min-width:0;
+  margin:0;
+}
+#controls .slider output{
+  min-width:36px;
+  font-size:.82rem;
+}
+#controls .voice-card{
+  min-width:0;
+  padding:6px 10px;
+  gap:3px 12px;
+  border-radius:10px;
+}
+#controls .voice-title{
+  min-width:0;
+  gap:6px;
+}
+#controls .voice-title strong{
+  font-size:.93rem;
+}
+#controls .voice-title .toggle{
+  flex:none;
+}
+#controls .voice-card .grid{
+  min-width:0;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px 10px;
+}
+#controls .voice-card select{
+  min-width:0;
+  width:100%;
+  min-height:40px;
+  padding:6px 8px;
+  font-size:.92rem;
+}
+
+/* Nunha pantalla ampla, tres filas: transporte, axustes xerais, voz(s). */
+@media(min-width:950px){
+  #controls{
+    grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);
+    align-items:center;
+  }
+  #controls > .row{
+    justify-content:flex-start;
+  }
+  #controls > .grid,
+  #controls #voiceControls{
+    grid-column:1/-1;
+  }
+}
+@media(min-width:740px){
+  #controls > .grid:not(#voiceControls) > .field,
+  #controls .voice-card .field{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    align-items:center;
+    gap:6px;
+  }
+  #controls .voice-card{
+    grid-template-columns:minmax(166px,1fr) minmax(0,3.3fr);
+    align-items:center;
+  }
+}
+
+/* En pantallas pequenas conservamos etiquetas sobre os controis e dúas
+   columnas onde caben, sen comprimir os botóns de interpretación. */
+@media(max-width:470px){
+  #controls{
+    padding:9px;
+    gap:6px;
+  }
+  #controls > .row{gap:4px 8px}
+  #controls .status{
+    width:auto;
+    flex:1 1 115px;
+    text-align:right;
+  }
+  #controls .voice-card{padding:5px 8px}
+  #controls .voice-title .toggle{min-height:40px}
+  #controls > .grid:not(#voiceControls),
+  #controls .voice-card .grid{gap:6px}
+  #controls .slider,
+  #controls .voice-card select{min-height:44px}
+}
