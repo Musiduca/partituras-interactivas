@@ -50,7 +50,8 @@ background-image:repeating-linear-gradient(45deg,#fff1 0 1px,transparent 1px 5px
 @media(min-width:850px){.guide-panel{grid-template-columns:190px minmax(0,1fr);align-items:center}.guide-panel .guide-head{align-content:center;display:grid;gap:4px}.guide-note{text-align:left}.guide-panel.collapsed{grid-template-columns:1fr}.guide-panel.collapsed .guide-head{display:flex}}
 @media(max-width:470px){.guide-panel{padding:7px 10px}.recorder-keys{gap:5px}.recorder-card{width:58px;padding:3px}.xylo-bars{gap:3px;padding:4px 3px}.guide-note{min-width:0}.piano-keys{height:119px;border-width:4px;border-top-width:7px}.piano-label{padding:0 1px}.xylo-bar:before,.xylo-bar:after{width:7px;height:7px}}
 
-/* Controis compactos do reprodutor. Este bloque non afecta o editor nin a guía. */
+/* Panel compacto de interpretación, inspirado na montaxe de referencia.
+   Só afecta os controis do reprodutor, non o editor nin a guía musical. */
 #controls{
   display:grid;
   grid-template-columns:minmax(0,1fr);
@@ -61,13 +62,13 @@ background-image:repeating-linear-gradient(45deg,#fff1 0 1px,transparent 1px 5px
 }
 #controls > h2#title{
   margin:0!important;
-  font-size:1.15rem;
+  font-size:clamp(1.15rem,2.1vw,1.3rem);
   line-height:1.25;
   overflow-wrap:anywhere;
 }
 #controls > .row{
   min-width:0;
-  gap:6px 9px;
+  gap:4px 10px;
 }
 #controls #play{
   min-height:44px;
@@ -97,7 +98,7 @@ background-image:repeating-linear-gradient(45deg,#fff1 0 1px,transparent 1px 5px
 #controls > .grid:not(#voiceControls){
   margin-top:0!important;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:6px 10px;
+  gap:8px 12px;
 }
 #controls #voiceControls{
   margin-top:0!important;
@@ -110,14 +111,14 @@ background-image:repeating-linear-gradient(45deg,#fff1 0 1px,transparent 1px 5px
 }
 #controls .field label,
 #controls .field .label{
-  font-size:.85rem;
+  font-size:.86rem;
   line-height:1.25;
 }
 #controls .slider{
   min-width:0;
   min-height:40px;
-  padding:3px 6px;
-  gap:4px;
+  padding:3px 7px;
+  gap:5px;
 }
 #controls .slider input[type=range]{
   width:100%;
@@ -131,15 +132,16 @@ background-image:repeating-linear-gradient(45deg,#fff1 0 1px,transparent 1px 5px
 #controls .voice-card{
   min-width:0;
   padding:6px 10px;
-  gap:3px 12px;
+  gap:5px 12px;
   border-radius:10px;
 }
 #controls .voice-title{
   min-width:0;
-  gap:6px;
+  gap:8px;
 }
 #controls .voice-title strong{
-  font-size:.93rem;
+  font-size:.95rem;
+  min-width:0;
 }
 #controls .voice-title .toggle{
   flex:none;
@@ -147,7 +149,7 @@ background-image:repeating-linear-gradient(45deg,#fff1 0 1px,transparent 1px 5px
 #controls .voice-card .grid{
   min-width:0;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:6px 10px;
+  gap:8px 12px;
 }
 #controls .voice-card select{
   min-width:0;
@@ -157,52 +159,76 @@ background-image:repeating-linear-gradient(45deg,#fff1 0 1px,transparent 1px 5px
   font-size:.92rem;
 }
 
-/* Nunha pantalla ampla: unha única zona de controis, dúas columnas.
-   Esquerda: título, transporte, velocidade e volume xeral.
-   Dereita: unha tarxeta por voz con instrumento, volume e escoita. */
-@media(min-width:820px){
+/* Pantallas amplas: cabeceira nunha liña, axustes xerais en dúas
+   columnas e unha liña por voz. Os volumes quedan aliñados á dereita. */
+@media(min-width:950px){
   #controls{
-    grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
-    grid-template-areas:"title voices" "transport voices" "settings voices";
-    grid-template-rows:auto auto 1fr;
-    column-gap:14px;
-    row-gap:6px;
-    align-items:start;
+    grid-template-columns:minmax(0,.62fr) minmax(0,1fr);
+    gap:8px 14px;
+    align-items:center;
   }
-  #controls > h2#title{grid-area:title}
   #controls > .row{
-    grid-area:transport;
-    justify-content:flex-start;
-    gap:2px 8px;
+    justify-content:flex-end;
   }
-  #controls .status{
+  #controls > .row .status{
     flex:1 1 98px;
     margin-left:0;
     text-align:right;
   }
-  #controls > .grid:not(#voiceControls){grid-area:settings}
-  #controls #voiceControls{
-    grid-area:voices;
-    align-self:stretch;
-    align-content:start;
-    gap:6px;
-    min-width:0;
+  #controls > .grid{
+    grid-column:1/-1;
   }
-  #controls #voiceControls.single-voice{
-    align-content:stretch;
+  #controls > .grid:not(#voiceControls) > .field,
+  #controls .voice-card .field{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    align-items:center;
+    gap:8px;
+  }
+  #controls > .grid:not(#voiceControls) > .field:nth-child(2){
+    grid-template-columns:92px minmax(0,1fr);
+  }
+  #controls > .grid:not(#voiceControls) > .field:nth-child(2) > label{
+    text-align:right;
   }
   #controls .voice-card{
-    grid-template-columns:minmax(0,1fr);
-    align-content:center;
-    padding:8px 10px;
+    grid-template-columns:minmax(168px,.36fr) minmax(0,.64fr) minmax(0,1fr);
+    align-items:center;
+    gap:10px;
+    padding:6px 10px;
+  }
+  #controls .voice-card .grid{
+    display:contents;
+  }
+  #controls .voice-card .grid > .field:nth-child(2){
+    grid-template-columns:80px minmax(0,1fr);
+  }
+  #controls .voice-card .grid > .field:nth-child(2) > .label{
+    text-align:right;
   }
   #controls .voice-title .toggle{
-    min-height:34px;
+    min-height:40px;
   }
 }
 
-/* En pantallas pequenas conservamos etiquetas sobre os controis e dúas
-   columnas onde caben, sen comprimir os botóns de interpretación. */
+/* Tablet: dúas columnas dentro de cada bloque, coa voz identificada
+   na súa propia liña. Non se altera a orde de navegación por teclado. */
+@media(min-width:650px) and (max-width:949px){
+  #controls .voice-card .field{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    align-items:center;
+    gap:8px;
+  }
+  #controls > .grid:not(#voiceControls) > .field{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    align-items:center;
+    gap:6px;
+  }
+}
+
+/* Móbiles: controis cómodos ao tacto, sen redución extrema de texto. */
 @media(max-width:470px){
   #controls{
     padding:9px;
@@ -215,7 +241,6 @@ background-image:repeating-linear-gradient(45deg,#fff1 0 1px,transparent 1px 5px
     text-align:right;
   }
   #controls .voice-card{padding:5px 8px}
-  #controls .voice-title .toggle{min-height:40px}
   #controls > .grid:not(#voiceControls),
   #controls .voice-card .grid{gap:6px}
   #controls .slider,
