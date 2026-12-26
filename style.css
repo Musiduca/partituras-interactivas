@@ -11,3 +11,41 @@ input[type=checkbox]{accent-color:#39734a;width:19px;height:19px}input[type=rang
 details{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid #dce4ef;background:#f4f7fb}summary{cursor:pointer;font-weight:650;color:var(--blue);padding:5px 0}details p{font-size:.91rem}code{background:#f2f4f4;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}.small{font-size:.87rem}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs a{min-height:36px;padding:5px 11px;font-size:.88rem}.embed .teacher-only{display:none!important}.embed main{padding:9px}.no-float{margin-left:0}.scroll-tools{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 6px}.scroll-tools button{min-height:38px;padding:5px 10px;font-size:.88rem}.inline-meter{display:flex;align-items:center;gap:8px}.inline-meter input{max-width:80px;text-align:center}.inline-meter select{min-width:70px}.nowrap{white-space:nowrap}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap} [hidden]{display:none!important}
 @media(max-width:720px){main{padding:10px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.stage.zoom{min-width:850px}.status{margin-left:0}}
 @media(max-width:470px){.grid,.grid3{grid-template-columns:1fr}.voice-card .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:11px}.row{gap:7px}.score-scroll{border-radius:8px}.status{width:100%;min-width:0}button,.button{padding:8px 11px}.stage.zoom{min-width:740px}}
+
+
+/* Guía sincronizada para melodías dunha voz: material visual A Guía Musical. */
+#voiceControls.single-voice{grid-template-columns:1fr}
+#voiceControls.single-voice .voice-card{max-width:none}
+.guide-panel{padding:9px 14px;display:grid;gap:4px}
+.guide-head{min-height:36px}
+.guide-head .toggle{min-height:32px}
+.guide-note{font-size:clamp(1.05rem,3vw,1.35rem);color:#245585;min-width:100px;text-align:right}
+#guideBody{min-width:0}
+.guide-instrument{display:flex;justify-content:center;justify-content:safe center;align-items:flex-start;overflow-x:auto;max-width:100%;padding:5px 5px 7px;overscroll-behavior-x:contain}
+.guide-hint{text-align:center;margin:2px 0 0;font-size:.81rem}
+.recorder-keys{display:flex;gap:8px;justify-content:center;width:max-content;max-width:none;flex:none;padding:2px 4px}
+.recorder-card{border:2px solid #d5e0e9;border-radius:10px;background:white;width:66px;flex:none;padding:4px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2}
+.recorder-card.active{border-color:#245585;box-shadow:0 0 0 2px #24558533;background:#f8fbff}
+.recorder-picture{width:36px;height:157px;background-repeat:no-repeat;background-size:auto 172px;order:2}
+.recorder-card strong{order:1;font-size:.95rem;padding-bottom:2px}
+.recorder-card.active strong{font-weight:800}
+.xylo-bars{display:flex;align-items:flex-start;gap:5px;max-width:650px;width:100%;flex:none;padding:5px 7px;min-height:148px}
+.xylo-bars.wide-guide{max-width:850px;min-width:550px}
+.xylo-bar{flex:1;min-width:0;border:1px solid #0004;border-radius:6px;display:flex;align-items:flex-start;justify-content:center;position:relative;padding-top:24px;
+background-image:repeating-linear-gradient(45deg,#fff1 0 1px,transparent 1px 5px),repeating-linear-gradient(-45deg,#fff1 0 1px,transparent 1px 6px);box-shadow:inset 0 0 0 2px #fff3,0 4px 0 #0002;opacity:.88}
+.xylo-name{font-weight:750;color:#253542;font-size:clamp(.65rem,2.4vw,1rem);text-shadow:0 1px 0 #fff6}
+.xylo-bar:before,.xylo-bar:after{content:'';position:absolute;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;border:1px solid #5e5e56;background:radial-gradient(circle at 35% 30%,#fff,#b4b1a3 58%,#75766d);box-shadow:0 1px 1px #0003}
+.xylo-bar:before{top:8px}.xylo-bar:after{bottom:8px}
+.xylo-bar.active{outline:3px solid #263d4c;outline-offset:1px;opacity:1;filter:saturate(1.25);box-shadow:inset 0 0 0 2px #fff9,0 4px 0 #0002,0 0 0 5px #fff}
+.xylo-bar.active .xylo-name{font-weight:850}
+.piano-keys{width:100%;max-width:650px;height:139px;display:flex;position:relative;flex:none;padding:0;border:5px solid #45404a;border-top-width:9px;border-radius:9px;background:#4b5460;overflow:hidden}
+.piano-keys.wide-guide{max-width:850px;min-width:550px}
+.piano-white{display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;border-right:1px solid #8c8990;background:#fffefa;color:#263d4c;font-weight:650;font-size:clamp(.68rem,2.3vw,1rem);background-image:linear-gradient(to bottom,#faf9f7 0%,#fffefa 84%,#f1efeb 100%);box-shadow:inset 0 -3px 0 #0001}
+.piano-label{display:block;width:91%;border-radius:8px 8px 4px 4px;line-height:1.65;text-align:center;padding:1px;white-space:nowrap;box-shadow:inset 0 0 0 1px #0000000a}
+.piano-black{position:absolute;top:0;height:64%;background:#27262c;background-image:linear-gradient(90deg,#18171b,#39383e 30%,#2c2b31 70%,#18171d);border-radius:0 0 4px 4px;transform:translateX(-50%);border:1px solid #131f27;box-shadow:1px 3px 3px #0005;display:flex;justify-content:center;align-items:flex-end;padding-bottom:6px}
+.black-key-name{font-size:clamp(.49rem,1.25vw,.72rem);color:white;white-space:nowrap;font-weight:650}
+.piano-white.active{box-shadow:inset 0 0 0 3px #253d49;color:#23343d;background-image:none}
+.piano-white.active .piano-label{box-shadow:inset 0 0 0 1.5px #253d49;font-weight:850}
+.piano-black.active{box-shadow:inset 0 0 0 2px white,1px 3px 3px #0005;background-image:none}
+@media(min-width:850px){.guide-panel{grid-template-columns:190px minmax(0,1fr);align-items:center}.guide-panel .guide-head{align-content:center;display:grid;gap:4px}.guide-note{text-align:left}.guide-panel.collapsed{grid-template-columns:1fr}.guide-panel.collapsed .guide-head{display:flex}}
+@media(max-width:470px){.guide-panel{padding:7px 10px}.recorder-keys{gap:5px}.recorder-card{width:58px;padding:3px}.xylo-bars{gap:3px;padding:4px 3px}.guide-note{min-width:0}.piano-keys{height:119px;border-width:4px;border-top-width:7px}.piano-label{padding:0 1px}.xylo-bar:before,.xylo-bar:after{width:7px;height:7px}}

@@ -1,0 +1,28 @@
+A GUÍA MUSICAL · MARY TIENE UN CORDERITO
+Actualización do reprodutor universal (V3)
+
+1. Proba o HTML independente antes de actualizar GitHub.
+2. Descomprime o ZIP. No repositorio Musiduca/partituras-interactivas,
+   substitúe os tres arquivos da raíz: index.html, player.js e style.css.
+   Non elimines os demais arquivos nin os datos das partituras anteriores.
+3. Entra no cartafol partituras e sube mary-tiene-un-corderito.json.
+4. Agarda a que GitHub Pages publique os cambios.
+
+Ligazóns de interpretación (unha por instrumento):
+https://musiduca.github.io/partituras-interactivas/?partitura=mary-tiene-un-corderito&instrumento=frauta
+https://musiduca.github.io/partituras-interactivas/?partitura=mary-tiene-un-corderito&instrumento=xilofono
+https://musiduca.github.io/partituras-interactivas/?partitura=mary-tiene-un-corderito&instrumento=piano
+
+A melodía é a mesma. O selector «Instrumento» cambia tanto o timbre
+sintetizado como a guía visual. A guía acompaña a lectura mesmo coa
+melodía silenciada. Pode ocultarse.
+
+A frauta amosa só as posturas usadas na melodía (Do4 a Re5,
+segundo a táboa de referencia fornecida). Para o xilófono e o piano
+vese unha oitava enteira; dúas se a melodía atravesa dúas oitavas.
+Rango máximo: Do4 a Do6. A táboa da frauta está integrada no player.js. Non se amosa a guía
+se a partitura ten varias voces, acordes ou notas fóra do rango admitido
+para o instrumento. As partituras anteriores conservan os seus controis.
+
+O ficheiro JSON inclúe a imaxe e os datos musicais, editables no editor
+de partituras que xa existe no repositorio. 
