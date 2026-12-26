@@ -295,8 +295,25 @@ function timeline(){
  const len=AGM.duration(score.meter), total=len*score.measures.length, events=[];
  for(let m=0;m<score.measures.length;m++){
    for(let b=0;b<len-.00001;b+=pulse)events.push({at:m*len+b,kind:'click',accent:b===0});
-   score.voices.forEach((v,i)=>{for(const e of v.bars[m])if(e.notes.length)events.push({at:m*len+e.at,kind:'note',dur:e.dur,notes:e.notes,track:i})});
  }
+ // A ligadura de prolongación mantén o mesmo son sen volver atacar a nota.
+ score.voices.forEach((v,i)=>{
+   let prev=null,tiePending=false;
+   for(let m=0;m<score.measures.length;m++){
+     for(const e of v.bars[m]){
+       if(!e.notes.length){prev=null;tiePending=false;continue;}
+       const at=m*len+e.at;
+       if(prev&&tiePending&&Math.abs(prev.at+prev.dur-at)<1e-5&&
+         prev.notes.length===e.notes.length&&prev.notes.every((n,k)=>n===e.notes[k])){
+         prev.dur+=e.dur;
+       }else{
+         prev={at,kind:'note',dur:e.dur,notes:e.notes,track:i};
+         events.push(prev);
+       }
+       tiePending=e.tieNext===true;
+     }
+   }
+ });
  events.sort((a,b)=>a.at-b.at);return{len,total,events};
 }
 function schedule(run){
