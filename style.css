@@ -157,31 +157,47 @@ background-image:repeating-linear-gradient(45deg,#fff1 0 1px,transparent 1px 5px
   font-size:.92rem;
 }
 
-/* Nunha pantalla ampla, tres filas: transporte, axustes xerais, voz(s). */
-@media(min-width:950px){
+/* Nunha pantalla ampla: unha única zona de controis, dúas columnas.
+   Esquerda: título, transporte, velocidade e volume xeral.
+   Dereita: unha tarxeta por voz con instrumento, volume e escoita. */
+@media(min-width:820px){
   #controls{
-    grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);
-    align-items:center;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+    grid-template-areas:"title voices" "transport voices" "settings voices";
+    grid-template-rows:auto auto 1fr;
+    column-gap:14px;
+    row-gap:6px;
+    align-items:start;
   }
+  #controls > h2#title{grid-area:title}
   #controls > .row{
+    grid-area:transport;
     justify-content:flex-start;
+    gap:2px 8px;
   }
-  #controls > .grid,
+  #controls .status{
+    flex:1 1 98px;
+    margin-left:0;
+    text-align:right;
+  }
+  #controls > .grid:not(#voiceControls){grid-area:settings}
   #controls #voiceControls{
-    grid-column:1/-1;
-  }
-}
-@media(min-width:740px){
-  #controls > .grid:not(#voiceControls) > .field,
-  #controls .voice-card .field{
-    display:grid;
-    grid-template-columns:auto minmax(0,1fr);
-    align-items:center;
+    grid-area:voices;
+    align-self:stretch;
+    align-content:start;
     gap:6px;
+    min-width:0;
+  }
+  #controls #voiceControls.single-voice{
+    align-content:stretch;
   }
   #controls .voice-card{
-    grid-template-columns:minmax(166px,1fr) minmax(0,3.3fr);
-    align-items:center;
+    grid-template-columns:minmax(0,1fr);
+    align-content:center;
+    padding:8px 10px;
+  }
+  #controls .voice-title .toggle{
+    min-height:34px;
   }
 }
 
