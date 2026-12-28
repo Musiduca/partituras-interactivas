@@ -11,7 +11,7 @@ function voice(data={}){
  const row=tag('div',{class:'voice-title'}), label=tag('strong',{},'Voz'), remove=tag('button',{type:'button'},'Eliminar');row.append(label,remove);
  const name=tag('input',{type:'text',maxlength:'80','aria-label':'Nome da voz',value:data.name||'Voz '+(el.voices.children.length+1)});
  const grid=tag('div',{class:'grid'}), timbre=tag('select',{'aria-label':'Timbre inicial da voz'});
- opt(timbre,'recorder','Frauta doce');opt(timbre,'xylo','Xilófono');opt(timbre,'piano','Piano');timbre.value=data.timbre||'recorder';
+ opt(timbre,'recorder','Frauta doce');opt(timbre,'xylo','Xilófono');opt(timbre,'marimba','Marimba');opt(timbre,'piano','Piano');timbre.value=data.timbre||'recorder';
  const vol=tag('input',{type:'number',min:'0',max:'100','aria-label':'Volume inicial da voz',value:String(data.volume??80)});
  const f1=tag('div',{class:'field'}),f2=tag('div',{class:'field'});f1.append(tag('span',{class:'label'},'Timbre inicial'),timbre);f2.append(tag('span',{class:'label'},'Volume inicial (%)'),vol);grid.append(f1,f2);
  const area=tag('textarea',{'aria-label':'Notas da voz '+name.value,placeholder:'Sol4:1 La4:1 | S:2'});

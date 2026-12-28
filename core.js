@@ -2,7 +2,7 @@
 (function(root){
 'use strict';
 const EPS=1e-5, pitches={Do:0,Re:2,Mi:4,Fa:5,Sol:7,La:9,Si:11}, names=['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'];
-const timbres=['recorder','xylo','piano'];
+const timbres=['recorder','xylo','marimba','piano'];
 function fail(s){throw new Error(s)}
 function number(v){return typeof v==='number'&&Number.isFinite(v)}
 function midi(s){
