@@ -1,6 +1,6 @@
 'use strict';
 (()=>{
-const $=id=>document.getElementById(id), E={open:$('openFile'),demo:$('demo'),error:$('error'),controls:$('controls'),title:$('title'),play:$('play'),repeat:$('repeat'),metro:$('metro'),drumPanel:$('drumPanel'),rhythm:$('rhythm'),drumVolume:$('drumVolume'),drumOut:$('drumOut'),rhythmHint:$('rhythmHint'),beats:$('beats'),status:$('status'),tempo:$('tempo'),tempoOut:$('tempoOut'),master:$('master'),masterOut:$('masterOut'),voices:$('voiceControls'),scoreBox:$('scoreBox'),meterHint:$('meterHint'),zoom:$('zoom'),scroll:$('scroll'),stage:$('stage'),image:$('image'),measure:$('measure'),cursor:$('cursor'),guidePanel:$('guidePanel'),guideToggle:$('guideToggle'),guideNote:$('guideNote'),guideBody:$('guideBody'),guideInstrument:$('guideInstrument'),guideHint:$('guideHint'),guideSelect:$('guideSelect'),guidePicker:$('guidePicker')};
+const $=id=>document.getElementById(id), E={open:$('openFile'),demo:$('demo'),error:$('error'),controls:$('controls'),title:$('title'),play:$('play'),repeat:$('repeat'),metro:$('metro'),drumPanel:$('drumPanel'),rhythm:$('rhythm'),drumVolume:$('drumVolume'),drumOut:$('drumOut'),rhythmHint:$('rhythmHint'),beats:$('beats'),status:$('status'),tempo:$('tempo'),tempoOut:$('tempoOut'),master:$('master'),masterOut:$('masterOut'),voices:$('voiceControls'),scoreBox:$('scoreBox'),meterHint:$('meterHint'),zoom:$('zoom'),follow:$('followScore'),scroll:$('scroll'),stage:$('stage'),image:$('image'),measure:$('measure'),cursor:$('cursor'),guidePanel:$('guidePanel'),guideToggle:$('guideToggle'),guideNote:$('guideNote'),guideBody:$('guideBody'),guideInstrument:$('guideInstrument'),guideHint:$('guideHint'),guideSelect:$('guideSelect'),guidePicker:$('guidePicker')};
 const AC=window.AudioContext||window.webkitAudioContext, T={recorder:'Frauta doce',xylo:'Xilófono',piano:'Piano'};
 const natural=[60,62,64,65,67,69,71,72,74,76,77,79,81,83,84], colors={0:'#e46c72',2:'#eda056',4:'#e8cf64',5:'#83bc83',7:'#76c3d6',9:'#6796d5',11:'#e8a7c7'};
 const pastel={0:'#fbe3e5',2:'#fce9d8',4:'#fff4cb',5:'#e1f1dc',7:'#dff4f8',9:'#dfe9fb',11:'#f9e3ef'};
@@ -61,6 +61,82 @@ async function setRhythms(){
 }
 
 function tag(t,props={},txt){const n=document.createElement(t);for(const [k,v] of Object.entries(props)){if(k==='class')n.className=v;else if(k==='value')n.value=v;else n.setAttribute(k,v)}if(txt)n.textContent=txt;return n}
+
+let followScore=true, followMeasure=-1, layoutTicket=0, followAvailable=true;
+const clampScore=(x,a,b)=>Math.max(a,Math.min(b,x));
+function activeRect(){
+ return score?.measures[followMeasure]?.rect||score?.measures.find(m=>m.rect)?.rect||null;
+}
+function setFollowUI(){
+ E.follow.disabled=!followAvailable;
+ E.follow.setAttribute('aria-pressed',String(followScore&&followAvailable));
+ E.follow.textContent=followScore&&followAvailable?'Seguir compás ✓':'Seguir compás';
+ E.follow.title=followAvailable?(followScore?'Desactiva para ver a partitura completa':'Activa para seguir o compás nunha ventá'):'Esta partitura non ten compases marcados';
+ E.scroll.classList.toggle('follow',followScore&&followAvailable);
+}
+function fitScoreWindow(){
+ if(!score||!E.stage.clientHeight)return;
+ if(!followScore||!followAvailable){
+   for(const k of ['--score-window','--score-pad-top','--score-pad-bottom'])E.scroll.style.removeProperty(k);
+   return;
+ }
+ const rects=score.measures.map(m=>m.rect).filter(Boolean);
+ const sh=E.stage.clientHeight;
+ const largest=Math.max(...rects.map(rect=>rect.h*sh));
+ // Fixed per score/zoom level (no resizing between bars); try to fit a complete system.
+ const preferred=clampScore((window.innerHeight||800)*.31,175,300);
+ const height=Math.ceil(Math.min(sh,Math.max(preferred,Math.min(450,largest+42))))+2;
+ const css=(k,value)=>{const v=Math.round(value)+'px';if(E.scroll.style.getPropertyValue(k)!==v)E.scroll.style.setProperty(k,v)};
+ css('--score-window',height);
+ const vh=E.scroll.clientHeight||height;
+ const centers=rects.map(rect=>(rect.y+rect.h/2)*sh);
+ // Only the minimum blank space required at the extremes, to centre the first/last system.
+ css('--score-pad-top',Math.max(0,vh/2-Math.min(...centers)));
+ css('--score-pad-bottom',Math.max(0,vh/2-(sh-Math.max(...centers))));
+}
+function centreScore(rect,instant=false){
+ if(!rect||!E.stage.clientHeight||!E.scroll.clientHeight)return;
+ const sc=E.scroll,stage=E.stage;
+ const sr=sc.getBoundingClientRect(),tr=stage.getBoundingClientRect();
+ const sy=tr.top-sr.top-sc.clientTop+sc.scrollTop,sx=tr.left-sr.left-sc.clientLeft+sc.scrollLeft;
+ const top=followScore&&followAvailable?clampScore(sy+stage.clientHeight*(rect.y+rect.h/2)-sc.clientHeight/2,0,Math.max(0,sc.scrollHeight-sc.clientHeight)):sc.scrollTop;
+ const left=stage.classList.contains('zoom')?clampScore(sx+stage.clientWidth*(rect.x+rect.w/2)-sc.clientWidth/2,0,Math.max(0,sc.scrollWidth-sc.clientWidth)):0;
+ // Do not start a fresh smooth scroll for tiny differences on the same line.
+ if(Math.abs(top-sc.scrollTop)<3&&Math.abs(left-sc.scrollLeft)<3)return;
+ sc.scrollTo({top,left,behavior:instant||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+function layoutScore(instant=true){
+ if(!score)return;
+ fitScoreWindow();
+ if(followScore&&followAvailable||E.stage.classList.contains('zoom'))centreScore(activeRect(),instant);
+}
+function requestScoreLayout(){
+ if(layoutTicket)cancelAnimationFrame(layoutTicket);
+ layoutTicket=requestAnimationFrame(()=>{layoutTicket=0;layoutScore(true);});
+}
+function resetScorePosition(){
+ followMeasure=-1;measureForce=-1;
+ followAvailable=score.measures.some(m=>m.rect);
+ setFollowUI();
+ E.scroll.scrollLeft=0;E.scroll.scrollTop=0;
+ requestScoreLayout();
+}
+E.image.addEventListener('load',requestScoreLayout);
+window.addEventListener('resize',requestScoreLayout);
+if(typeof ResizeObserver!=='undefined'){
+ const ro=new ResizeObserver(requestScoreLayout);
+ ro.observe(E.stage);
+}
+E.follow.addEventListener('click',()=>{
+ if(!followAvailable)return;
+ followScore=!followScore;setFollowUI();
+ if(!followScore){
+   // Full-score view: remove vertical crop and zoom to fit the width.
+   E.stage.classList.remove('zoom');E.zoom.textContent='Ampliar partitura';E.scroll.scrollLeft=0;E.scroll.scrollTop=0;
+ }
+ measureForce=-1;requestScoreLayout();
+});
+
 function err(s){E.error.textContent=s;E.error.hidden=false}
 function status(s){if(s!==lastText){E.status.textContent=s;lastText=s}}
 function flash(i){Array.from(E.beats.children).forEach((e,j)=>e.classList.toggle('on',j===i))}
@@ -91,7 +167,7 @@ function load(data){
  pulse=AGM.pulseLength(score.meter);const pulses=Math.round(AGM.duration(score.meter)/pulse);
  E.beats.replaceChildren();for(let i=0;i<pulses;i++)E.beats.append(tag('span',{class:'beat'}));
  E.meterHint.textContent=score.meter.n+'/'+score.meter.d+' · '+score.measures.length+' compases · '+score.voices.length+(score.voices.length===1?' voz':' voces');
- E.controls.hidden=false;E.scoreBox.hidden=false;E.error.hidden=true;status('Preparados?');clean();E.scroll.scrollLeft=0;setRhythms();
+ E.controls.hidden=false;E.scoreBox.hidden=false;E.error.hidden=true;status('Preparados?');clean();resetScorePosition();setRhythms();
 }
 
 function noteName(p){return AGM.name(p).replace(/-?\d+$/,'')+(p>=84?'″':p>=72?'′':'')}
@@ -465,8 +541,9 @@ function draw(run){
      let x=rect.x+rect.w*Math.min(.99,local/run.len);
      if(box.anchors?.length){x=box.anchors[0].x;for(const a of box.anchors)if(local+1e-6>=a.at)x=a.x}
      E.cursor.style.left=100*x+'%';E.cursor.style.top=100*rect.y+'%';E.cursor.style.height=100*rect.h+'%';
-     if(E.stage.classList.contains('zoom')&&measureForce!==m){
-       measureForce=m;const px=E.stage.clientWidth*(rect.x+rect.w/2),vw=E.scroll.clientWidth;E.scroll.scrollTo({left:Math.max(0,px-vw/2),behavior:'smooth'});
+     followMeasure=m;
+     if((followScore&&followAvailable||E.stage.classList.contains('zoom'))&&measureForce!==m){
+       measureForce=m;centreScore(rect);
      }
    }else{E.measure.hidden=true;E.cursor.hidden=true}
  }
@@ -486,7 +563,7 @@ async function start(){
    const bus=nodeGain(1,master);
    const run={len,total,events,sec,countPulses,pulsesPerMeasure,start:ctx.currentTime+.12+countPulses*pulse*sec,countIndex:0,eventIndex:0,cycle:0,endCycle:E.repeat.checked?Infinity:1,bus,nodes:new Set()};
    run.count=nodeGain(1,bus);run.metro=nodeGain(E.metro.checked?1:0,bus);run.drum=nodeGain(Number(E.drumVolume.value)/100,bus);run.rhythmGains=new Map(rhythmChoices.map(p=>[p.id,nodeGain(p.id===E.rhythm.value?1:0,run.drum)]));run.tracks=trackUI.map(t=>nodeGain(t.enabled.checked?Number(t.vol.value)/100:0,bus));r=run;
-   E.tempo.disabled=true;E.play.textContent='■ Parar';E.play.classList.add('stop');status('Preparados…');clean();
+   E.tempo.disabled=true;E.play.textContent='■ Parar';E.play.classList.add('stop');status('Preparados…');clean();followMeasure=0;layoutScore(true);
    schedule(run);timer=setInterval(()=>schedule(run),25);raf=requestAnimationFrame(()=>draw(run));
  }catch(e){if(r)stop();err('Non foi posible iniciar o audio. Revisa o volume do dispositivo e volve probar.');resetUI()}
  finally{pending=false;E.play.disabled=false}
@@ -509,7 +586,7 @@ E.rhythm.addEventListener('change',updateRhythm);
 E.drumVolume.addEventListener('input',updateRhythm);
 E.tempo.addEventListener('input',()=>E.tempoOut.textContent=E.tempo.value);
 E.master.addEventListener('input',()=>{E.masterOut.textContent=E.master.value+'%';smooth(master,Number(E.master.value)/100*.8)});
-E.zoom.addEventListener('click',()=>{const z=E.stage.classList.toggle('zoom');E.zoom.textContent=z?'Ver partitura completa':'Ampliar partitura';if(!z)E.scroll.scrollLeft=0;measureForce=-1});
+E.zoom.addEventListener('click',()=>{const z=E.stage.classList.toggle('zoom');E.zoom.textContent=z?'Reducir ampliación':'Ampliar partitura';if(!z)E.scroll.scrollLeft=0;measureForce=-1;requestScoreLayout()});
 E.demo.addEventListener('click',()=>{try{load(AGM_DEMO)}catch(e){err(e.message)}});
 E.open.addEventListener('change',async()=>{const f=E.open.files[0];if(!f)return;try{if(f.size>40_000_000)throw new Error('Ficheiro demasiado grande.');load(JSON.parse(await f.text()))}catch(e){err(e.message)}finally{E.open.value=''}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearManual();if(r||pending)stop()}});window.addEventListener('pagehide',()=>{clearManual();if(r||pending)stop()});
