@@ -1,0 +1,170 @@
+{
+  "schema": "agm-rhythm-v1",
+  "id": "jazz-funk",
+  "label": "Jazz-funk · corcheas regulares",
+  "meter": {
+    "n": 4,
+    "d": 4
+  },
+  "bars": [
+    [
+      {
+        "at": 0.0,
+        "hit": "hat",
+        "vel": 0.58
+      },
+      {
+        "at": 0,
+        "hit": "kick",
+        "vel": 0.86
+      },
+      {
+        "at": 0.5,
+        "hit": "hat",
+        "vel": 0.32
+      },
+      {
+        "at": 1.0,
+        "hit": "hat",
+        "vel": 0.49
+      },
+      {
+        "at": 1,
+        "hit": "snare",
+        "vel": 0.75
+      },
+      {
+        "at": 1.5,
+        "hit": "hat",
+        "vel": 0.39
+      },
+      {
+        "at": 1.5,
+        "hit": "kick",
+        "vel": 0.51
+      },
+      {
+        "at": 2.0,
+        "hit": "hat",
+        "vel": 0.57
+      },
+      {
+        "at": 2.25,
+        "hit": "snare",
+        "vel": 0.19
+      },
+      {
+        "at": 2.5,
+        "hit": "hat",
+        "vel": 0.34
+      },
+      {
+        "at": 2.5,
+        "hit": "kick",
+        "vel": 0.76
+      },
+      {
+        "at": 3.0,
+        "hit": "hat",
+        "vel": 0.47
+      },
+      {
+        "at": 3,
+        "hit": "snare",
+        "vel": 0.8
+      },
+      {
+        "at": 3.5,
+        "hit": "hat",
+        "vel": 0.42
+      },
+      {
+        "at": 3.5,
+        "hit": "kick",
+        "vel": 0.55
+      }
+    ],
+    [
+      {
+        "at": 0.0,
+        "hit": "hat",
+        "vel": 0.58
+      },
+      {
+        "at": 0,
+        "hit": "kick",
+        "vel": 0.86
+      },
+      {
+        "at": 0.5,
+        "hit": "hat",
+        "vel": 0.32
+      },
+      {
+        "at": 1.0,
+        "hit": "hat",
+        "vel": 0.49
+      },
+      {
+        "at": 1,
+        "hit": "snare",
+        "vel": 0.75
+      },
+      {
+        "at": 1.5,
+        "hit": "hat",
+        "vel": 0.39
+      },
+      {
+        "at": 1.5,
+        "hit": "kick",
+        "vel": 0.51
+      },
+      {
+        "at": 2.0,
+        "hit": "hat",
+        "vel": 0.57
+      },
+      {
+        "at": 2.25,
+        "hit": "snare",
+        "vel": 0.19
+      },
+      {
+        "at": 2.5,
+        "hit": "hat",
+        "vel": 0.34
+      },
+      {
+        "at": 2.5,
+        "hit": "kick",
+        "vel": 0.76
+      },
+      {
+        "at": 3.0,
+        "hit": "hat",
+        "vel": 0.47
+      },
+      {
+        "at": 3,
+        "hit": "snare",
+        "vel": 0.8
+      },
+      {
+        "at": 3.5,
+        "hit": "hat",
+        "vel": 0.42
+      },
+      {
+        "at": 3.5,
+        "hit": "kick",
+        "vel": 0.42
+      },
+      {
+        "at": 3.75,
+        "hit": "snare",
+        "vel": 0.24
+      }
+    ]
+  ]
+}
