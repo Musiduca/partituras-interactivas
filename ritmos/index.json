@@ -1,0 +1,13 @@
+{
+  "schema": "agm-rhythms-v1",
+  "files": [
+    "rock.json",
+    "pop.json",
+    "jazz.json",
+    "electro-disco.json",
+    "vals.json",
+    "marcha.json",
+    "muineira.json",
+    "composto.json"
+  ]
+}

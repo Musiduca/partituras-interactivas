@@ -1,0 +1,53 @@
+{
+  "schema": "agm-rhythm-v1",
+  "id": "composto",
+  "label": "Base en 6/8",
+  "meter": {
+    "n": 6,
+    "d": 8
+  },
+  "bars": [
+    [
+      {
+        "at": 0.0,
+        "hit": "hat",
+        "vel": 0.6
+      },
+      {
+        "at": 0,
+        "hit": "kick",
+        "vel": 0.78
+      },
+      {
+        "at": 0.5,
+        "hit": "hat",
+        "vel": 0.45
+      },
+      {
+        "at": 1.0,
+        "hit": "hat",
+        "vel": 0.6
+      },
+      {
+        "at": 1.5,
+        "hit": "hat",
+        "vel": 0.45
+      },
+      {
+        "at": 1.5,
+        "hit": "snare",
+        "vel": 0.72
+      },
+      {
+        "at": 2.0,
+        "hit": "hat",
+        "vel": 0.6
+      },
+      {
+        "at": 2.5,
+        "hit": "hat",
+        "vel": 0.45
+      }
+    ]
+  ]
+}

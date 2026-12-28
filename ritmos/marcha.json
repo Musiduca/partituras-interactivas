@@ -1,0 +1,48 @@
+{
+  "schema": "agm-rhythm-v1",
+  "id": "marcha",
+  "label": "Marcha",
+  "meter": {
+    "n": 2,
+    "d": 4
+  },
+  "bars": [
+    [
+      {
+        "at": 0.0,
+        "hit": "hat",
+        "vel": 0.55
+      },
+      {
+        "at": 0,
+        "hit": "kick",
+        "vel": 0.9
+      },
+      {
+        "at": 0.5,
+        "hit": "hat",
+        "vel": 0.36
+      },
+      {
+        "at": 1.0,
+        "hit": "hat",
+        "vel": 0.55
+      },
+      {
+        "at": 1,
+        "hit": "snare",
+        "vel": 0.78
+      },
+      {
+        "at": 1.5,
+        "hit": "hat",
+        "vel": 0.36
+      },
+      {
+        "at": 1.5,
+        "hit": "snare",
+        "vel": 0.22
+      }
+    ]
+  ]
+}

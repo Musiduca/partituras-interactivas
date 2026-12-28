@@ -1,0 +1,78 @@
+{
+  "schema": "agm-rhythm-v1",
+  "id": "pop",
+  "label": "Pop",
+  "meter": {
+    "n": 4,
+    "d": 4
+  },
+  "bars": [
+    [
+      {
+        "at": 0.0,
+        "hit": "hat",
+        "vel": 0.68
+      },
+      {
+        "at": 0,
+        "hit": "kick",
+        "vel": 0.76
+      },
+      {
+        "at": 0.5,
+        "hit": "hat",
+        "vel": 0.52
+      },
+      {
+        "at": 1.0,
+        "hit": "hat",
+        "vel": 0.68
+      },
+      {
+        "at": 1,
+        "hit": "snare",
+        "vel": 0.72
+      },
+      {
+        "at": 1.5,
+        "hit": "hat",
+        "vel": 0.52
+      },
+      {
+        "at": 1.5,
+        "hit": "kick",
+        "vel": 0.76
+      },
+      {
+        "at": 2.0,
+        "hit": "hat",
+        "vel": 0.68
+      },
+      {
+        "at": 2.5,
+        "hit": "hat",
+        "vel": 0.52
+      },
+      {
+        "at": 2.5,
+        "hit": "kick",
+        "vel": 0.76
+      },
+      {
+        "at": 3.0,
+        "hit": "hat",
+        "vel": 0.68
+      },
+      {
+        "at": 3,
+        "hit": "snare",
+        "vel": 0.72
+      },
+      {
+        "at": 3.5,
+        "hit": "hat",
+        "vel": 0.52
+      }
+    ]
+  ]
+}

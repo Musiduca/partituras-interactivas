@@ -1,0 +1,140 @@
+{
+  "schema": "agm-rhythm-v1",
+  "id": "rock",
+  "label": "Rock",
+  "meter": {
+    "n": 4,
+    "d": 4
+  },
+  "bars": [
+    [
+      {
+        "at": 0.0,
+        "hit": "hat",
+        "vel": 0.85
+      },
+      {
+        "at": 0,
+        "hit": "kick",
+        "vel": 0.92
+      },
+      {
+        "at": 0.5,
+        "hit": "hat",
+        "vel": 0.58
+      },
+      {
+        "at": 1.0,
+        "hit": "hat",
+        "vel": 0.85
+      },
+      {
+        "at": 1,
+        "hit": "snare",
+        "vel": 0.94
+      },
+      {
+        "at": 1.5,
+        "hit": "hat",
+        "vel": 0.58
+      },
+      {
+        "at": 2.0,
+        "hit": "hat",
+        "vel": 0.85
+      },
+      {
+        "at": 2,
+        "hit": "kick",
+        "vel": 0.92
+      },
+      {
+        "at": 2.5,
+        "hit": "hat",
+        "vel": 0.58
+      },
+      {
+        "at": 3.0,
+        "hit": "hat",
+        "vel": 0.85
+      },
+      {
+        "at": 3,
+        "hit": "snare",
+        "vel": 0.94
+      },
+      {
+        "at": 3.5,
+        "hit": "hat",
+        "vel": 0.58
+      }
+    ],
+    [
+      {
+        "at": 0.0,
+        "hit": "hat",
+        "vel": 0.85
+      },
+      {
+        "at": 0,
+        "hit": "kick",
+        "vel": 0.92
+      },
+      {
+        "at": 0.5,
+        "hit": "hat",
+        "vel": 0.58
+      },
+      {
+        "at": 1.0,
+        "hit": "hat",
+        "vel": 0.85
+      },
+      {
+        "at": 1,
+        "hit": "snare",
+        "vel": 0.94
+      },
+      {
+        "at": 1.5,
+        "hit": "hat",
+        "vel": 0.58
+      },
+      {
+        "at": 2.0,
+        "hit": "hat",
+        "vel": 0.85
+      },
+      {
+        "at": 2,
+        "hit": "kick",
+        "vel": 0.92
+      },
+      {
+        "at": 2.5,
+        "hit": "hat",
+        "vel": 0.58
+      },
+      {
+        "at": 2.5,
+        "hit": "kick",
+        "vel": 0.56
+      },
+      {
+        "at": 3.0,
+        "hit": "hat",
+        "vel": 0.85
+      },
+      {
+        "at": 3,
+        "hit": "snare",
+        "vel": 0.94
+      },
+      {
+        "at": 3.5,
+        "hit": "hat",
+        "vel": 0.58
+      }
+    ]
+  ]
+}
