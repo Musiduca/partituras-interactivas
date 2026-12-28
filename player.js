@@ -1,6 +1,6 @@
 'use strict';
 (()=>{
-const $=id=>document.getElementById(id), E={open:$('openFile'),demo:$('demo'),error:$('error'),controls:$('controls'),title:$('title'),play:$('play'),repeat:$('repeat'),metro:$('metro'),beats:$('beats'),status:$('status'),tempo:$('tempo'),tempoOut:$('tempoOut'),master:$('master'),masterOut:$('masterOut'),voices:$('voiceControls'),scoreBox:$('scoreBox'),meterHint:$('meterHint'),zoom:$('zoom'),scroll:$('scroll'),stage:$('stage'),image:$('image'),measure:$('measure'),cursor:$('cursor'),guidePanel:$('guidePanel'),guideToggle:$('guideToggle'),guideNote:$('guideNote'),guideBody:$('guideBody'),guideInstrument:$('guideInstrument'),guideHint:$('guideHint'),guideSelect:$('guideSelect'),guidePicker:$('guidePicker')};
+const $=id=>document.getElementById(id), E={open:$('openFile'),demo:$('demo'),error:$('error'),controls:$('controls'),title:$('title'),play:$('play'),repeat:$('repeat'),metro:$('metro'),drumPanel:$('drumPanel'),rhythm:$('rhythm'),drumVolume:$('drumVolume'),drumOut:$('drumOut'),rhythmHint:$('rhythmHint'),beats:$('beats'),status:$('status'),tempo:$('tempo'),tempoOut:$('tempoOut'),master:$('master'),masterOut:$('masterOut'),voices:$('voiceControls'),scoreBox:$('scoreBox'),meterHint:$('meterHint'),zoom:$('zoom'),scroll:$('scroll'),stage:$('stage'),image:$('image'),measure:$('measure'),cursor:$('cursor'),guidePanel:$('guidePanel'),guideToggle:$('guideToggle'),guideNote:$('guideNote'),guideBody:$('guideBody'),guideInstrument:$('guideInstrument'),guideHint:$('guideHint'),guideSelect:$('guideSelect'),guidePicker:$('guidePicker')};
 const AC=window.AudioContext||window.webkitAudioContext, T={recorder:'Frauta doce',xylo:'Xilófono',piano:'Piano'};
 const natural=[60,62,64,65,67,69,71,72,74,76,77,79,81,83,84], colors={0:'#e46c72',2:'#eda056',4:'#e8cf64',5:'#83bc83',7:'#76c3d6',9:'#6796d5',11:'#e8a7c7'};
 const pastel={0:'#fbe3e5',2:'#fce9d8',4:'#fff4cb',5:'#e1f1dc',7:'#dff4f8',9:'#dfe9fb',11:'#f9e3ef'};
@@ -13,6 +13,53 @@ let pianoPractice=false,previousTimbres=null,manualRun={nodes:new Set()},manualB
 const handKeys={KeyA:48,KeyS:50,KeyD:52,KeyF:53,KeyG:55,KeyH:60,KeyJ:62,KeyK:64,KeyL:65,Semicolon:67};
 const handLabels={48:'A',50:'S',52:'D',53:'F',55:'G',60:'H',62:'J',64:'K',65:'L',67:'Ñ'};
 let score=null, trackUI=[],ctx=null,master=null,r=null,pending=false,token=0,timer=0,raf=0,lastText='',pulse=0,measureForce=-1;
+let drumKit=null, rhythmCatalogPromise=null, rhythmChoices=[], rhythmEpoch=0;
+const drumTypes=new Set(['kick','snare','hat','ride','clap','tamb']);
+function validRhythm(d){
+ if(!d||d.schema!=='agm-rhythm-v1'||!(/^[a-z0-9][a-z0-9-]{0,60}$/).test(d.id)||typeof d.label!=='string'||!AGM.validMeter(d.meter)||!Array.isArray(d.bars)||!d.bars.length||d.bars.length>64)return false;
+ const len=AGM.duration(d.meter);
+ return d.bars.every(b=>Array.isArray(b)&&b.length<=128&&b.every(e=>e&&Number.isFinite(e.at)&&e.at>=0&&e.at<len&&drumTypes.has(e.hit)&&Number.isFinite(e.vel)&&e.vel>=0&&e.vel<=1));
+}
+function getRhythms(){
+ if(rhythmCatalogPromise)return rhythmCatalogPromise;
+ rhythmCatalogPromise=(async()=>{
+   if(Array.isArray(window.AGM_RHYTHMS))return window.AGM_RHYTHMS.filter(validRhythm);
+   const response=await fetch('ritmos/index.json',{cache:'no-cache'});if(!response.ok)throw new Error('Índice de ritmos non dispoñible');
+   const manifest=await response.json();if(manifest.schema!=='agm-rhythms-v1'||!Array.isArray(manifest.files))throw new Error('Índice de ritmos incorrecto');
+   const files=[...new Set(manifest.files)].filter(f=>typeof f==='string'&&/^[a-z0-9][a-z0-9-]{0,60}\.json$/.test(f)).slice(0,100);
+   const results=await Promise.allSettled(files.map(async f=>{const res=await fetch('ritmos/'+f,{cache:'no-cache'});if(!res.ok)throw new Error(f);const data=await res.json();if(!validRhythm(data)||data.id+'.json'!==f)throw new Error(f);return data}));
+   return results.filter(x=>x.status==='fulfilled').map(x=>x.value);
+ })().catch(()=>{rhythmCatalogPromise=null;return false});
+ return rhythmCatalogPromise;
+}
+function defaultRhythm(){
+ const q=new URLSearchParams(location.search).get('ritmo');
+ if(q!==null)return q;
+ if(typeof score.rhythm==='string')return score.rhythm;
+ return /^Eye of the Tiger\b/i.test(score.title)?'rock':'none';
+}
+function updateRhythm(){
+ E.drumOut.textContent=E.drumVolume.value+'%';
+ E.drumVolume.disabled=E.rhythm.value==='none'||E.rhythm.disabled;
+ if(!r)return;
+ smooth(r.drum,Number(E.drumVolume.value)/100);
+ for(const [id,bus] of r.rhythmGains)smooth(bus,id===E.rhythm.value?1:0);
+}
+async function setRhythms(){
+ const epoch=++rhythmEpoch;rhythmChoices=[];E.rhythm.replaceChildren();E.rhythm.append(tag('option',{value:'none'},'Cargando ritmos…'));E.rhythm.value='none';E.rhythm.disabled=true;E.drumVolume.disabled=true;E.rhythmHint.hidden=true;E.drumPanel.hidden=false;E.play.disabled=true;
+ const catalog=await getRhythms();
+ if(epoch!==rhythmEpoch)return;
+ E.rhythm.replaceChildren();E.rhythm.append(tag('option',{value:'none'},'Sen acompañamento'));
+ rhythmChoices=(catalog||[]).filter(p=>p.meter.n===score.meter.n&&p.meter.d===score.meter.d);
+ const ids=new Set();rhythmChoices=rhythmChoices.filter(p=>!ids.has(p.id)&&ids.add(p.id));
+ rhythmChoices.forEach(p=>E.rhythm.append(tag('option',{value:p.id},p.label)));
+ const wanted=defaultRhythm();E.rhythm.value=rhythmChoices.some(p=>p.id===wanted)?wanted:'none';
+ E.rhythm.disabled=!rhythmChoices.length;E.drumPanel.hidden=!!catalog&&!rhythmChoices.length;
+ if(!catalog){E.rhythmHint.hidden=false;E.rhythmHint.textContent='Non se puideron cargar os ritmos. A partitura pódese seguir tocando sen acompañamento.'}
+ if(E.rhythm.value!=='none')E.metro.checked=false;
+ E.play.disabled=false;updateRhythm();
+}
+
 function tag(t,props={},txt){const n=document.createElement(t);for(const [k,v] of Object.entries(props)){if(k==='class')n.className=v;else if(k==='value')n.value=v;else n.setAttribute(k,v)}if(txt)n.textContent=txt;return n}
 function err(s){E.error.textContent=s;E.error.hidden=false}
 function status(s){if(s!==lastText){E.status.textContent=s;lastText=s}}
@@ -44,7 +91,7 @@ function load(data){
  pulse=AGM.pulseLength(score.meter);const pulses=Math.round(AGM.duration(score.meter)/pulse);
  E.beats.replaceChildren();for(let i=0;i<pulses;i++)E.beats.append(tag('span',{class:'beat'}));
  E.meterHint.textContent=score.meter.n+'/'+score.meter.d+' · '+score.measures.length+' compases · '+score.voices.length+(score.voices.length===1?' voz':' voces');
- E.controls.hidden=false;E.scoreBox.hidden=false;E.error.hidden=true;status('Preparados?');clean();E.scroll.scrollLeft=0;
+ E.controls.hidden=false;E.scoreBox.hidden=false;E.error.hidden=true;status('Preparados?');clean();E.scroll.scrollLeft=0;setRhythms();
 }
 
 function noteName(p){return AGM.name(p).replace(/-?\d+$/,'')+(p>=84?'″':p>=72?'′':'')}
@@ -291,10 +338,71 @@ function sound(midi,start,duration,destination,run,timbre,polyCount){
  for(const [h,a] of harmonics)if(f*h<ctx.sampleRate*.45)oscillator(f*h,start,end,a*scale,destination,run,shape);
 }
 function click(t,accent,destination,run){oscillator(accent?1260:880,t,t+.065,accent?.10:.065,destination,run,{attack:.003,release:.045,decay:.008,sustain:.38})}
+// Percusión orixinal sintetizada localmente; sen mostras externas.
+// Unha única xeración por AudioContext.
+function prepareDrums(){
+ if(drumKit)return drumKit;
+ const sr=ctx.sampleRate;
+ let seed=127039;
+ function noise(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2147483648-1}
+ function make(seconds,peak,render){
+   const b=ctx.createBuffer(1,Math.ceil(sr*seconds),sr),a=b.getChannelData(0);
+   let max=0;
+   for(let i=0;i<a.length;i++){const t=i/sr,v=render(t,i)*Math.min(1,t/.0015)*Math.min(1,(seconds-t)/.012);a[i]=v;max=Math.max(max,Math.abs(v))}
+   if(max>0)for(let i=0;i<a.length;i++)a[i]*=peak/max;
+   return b;
+ }
+ let phase=0;
+ const kick=make(.24,.34,t=>{
+   phase+=2*Math.PI*(46+104*Math.exp(-t/.023))/sr;
+   return Math.sin(phase)*Math.exp(-t/.073)+.115*noise()*Math.exp(-t/.006);
+ });
+ let snLow=0;
+ const snare=make(.20,.29,t=>{
+   const n=noise();snLow+=.18*(n-snLow);
+   const body=.21*Math.sin(2*Math.PI*181*t)*Math.exp(-t/.041)+.10*Math.sin(2*Math.PI*323*t)*Math.exp(-t/.025);
+   return body+.75*(n-snLow)*Math.exp(-t/.048);
+ });
+ let hatLow=0;
+ const hat=make(.095,.12,t=>{
+   const n=noise();hatLow+=.62*(n-hatLow);
+   const metallic=(Math.sin(2*Math.PI*3893*t)+Math.sin(2*Math.PI*5219*t)+Math.sin(2*Math.PI*6937*t))*.09;
+   return ((n-hatLow)*.9+metallic)*Math.exp(-t/.021);
+ });
+ let rideLow=0;
+ const ride=make(.36,.14,t=>{
+   const n=noise();rideLow+=.55*(n-rideLow);
+   const metal=(Math.sin(2*Math.PI*2693*t)+.7*Math.sin(2*Math.PI*4111*t)+.43*Math.sin(2*Math.PI*6389*t))*.17;
+   return ((n-rideLow)*.57*Math.exp(-t/.06)+metal*Math.exp(-t/.13));
+ });
+ let clapLow=0;
+ const clap=make(.18,.28,t=>{
+   const n=noise();clapLow+=.28*(n-clapLow);
+   const burst=[0,.011,.023].reduce((s,d)=>s+(t>=d?Math.exp(-(t-d)/.012):0),0);
+   return (n-clapLow)*(burst*.53+.32*Math.exp(-t/.05));
+ });
+ let tambLow=0;
+ const tamb=make(.22,.22,t=>{
+   const n=noise();tambLow+=.42*(n-tambLow);
+   const metal=(Math.sin(2*Math.PI*3451*t)+.7*Math.sin(2*Math.PI*5187*t)+.44*Math.sin(2*Math.PI*7319*t))*.18;
+   return (n-tambLow)*.73*Math.exp(-t/.05)+metal*Math.exp(-t/.08);
+ });
+ drumKit={kick,snare,hat,ride,clap,tamb};return drumKit;
+}
+function drumHit(hit,t,velocity,run,rhythm){
+ const source=ctx.createBufferSource(),g=ctx.createGain();
+ source.buffer=prepareDrums()[hit];g.gain.value=velocity;
+ source.connect(g);g.connect(run.rhythmGains.get(rhythm));run.nodes.add(source);
+ source.onended=()=>{run.nodes.delete(source);try{source.disconnect();g.disconnect()}catch(_){}};
+ source.start(t);
+}
 function timeline(){
  const len=AGM.duration(score.meter), total=len*score.measures.length, events=[];
  for(let m=0;m<score.measures.length;m++){
    for(let b=0;b<len-.00001;b+=pulse)events.push({at:m*len+b,kind:'click',accent:b===0});
+   for(const pattern of rhythmChoices){
+     for(const e of pattern.bars[m%pattern.bars.length])events.push({at:m*len+e.at,kind:'drum',hit:e.hit,vel:e.vel,rhythm:pattern.id});
+   }
  }
  // A ligadura de prolongación mantén o mesmo son sen volver atacar a nota.
  score.voices.forEach((v,i)=>{
@@ -330,6 +438,7 @@ function schedule(run){
    if(t>=now-.07){
      const at=Math.max(now+.004,t);
      if(e.kind==='click')click(at,e.accent,run.metro,run);
+     else if(e.kind==='drum')drumHit(e.hit,at,e.vel,run,e.rhythm);
      else{const tr=e.track;for(const p of e.notes)sound(p-(pianoPractice&&tr===1?12:0),at,e.dur*run.sec,run.tracks[tr],run,trackUI[tr].timbre.value,e.notes.length)}
    }
    if(++run.eventIndex>=run.events.length){run.eventIndex=0;run.cycle++}
@@ -373,12 +482,13 @@ async function start(){
    const {len,total,events}=timeline(),sec=60/Number(E.tempo.value),pulsesPerMeasure=Math.round(len/pulse);
    // Dous compases de entrada se hai un ou dous pulsos; un compás nos demais.
    const countPulses=pulsesPerMeasure<=2?pulsesPerMeasure*2:pulsesPerMeasure;
+   if(rhythmChoices.length)prepareDrums();
    const bus=nodeGain(1,master);
    const run={len,total,events,sec,countPulses,pulsesPerMeasure,start:ctx.currentTime+.12+countPulses*pulse*sec,countIndex:0,eventIndex:0,cycle:0,endCycle:E.repeat.checked?Infinity:1,bus,nodes:new Set()};
-   run.count=nodeGain(1,bus);run.metro=nodeGain(E.metro.checked?1:0,bus);run.tracks=trackUI.map(t=>nodeGain(t.enabled.checked?Number(t.vol.value)/100:0,bus));r=run;
+   run.count=nodeGain(1,bus);run.metro=nodeGain(E.metro.checked?1:0,bus);run.drum=nodeGain(Number(E.drumVolume.value)/100,bus);run.rhythmGains=new Map(rhythmChoices.map(p=>[p.id,nodeGain(p.id===E.rhythm.value?1:0,run.drum)]));run.tracks=trackUI.map(t=>nodeGain(t.enabled.checked?Number(t.vol.value)/100:0,bus));r=run;
    E.tempo.disabled=true;E.play.textContent='■ Parar';E.play.classList.add('stop');status('Preparados…');clean();
    schedule(run);timer=setInterval(()=>schedule(run),25);raf=requestAnimationFrame(()=>draw(run));
- }catch(e){err('Non foi posible iniciar o audio. Revisa o volume do dispositivo e volve probar.');resetUI()}
+ }catch(e){if(r)stop();err('Non foi posible iniciar o audio. Revisa o volume do dispositivo e volve probar.');resetUI()}
  finally{pending=false;E.play.disabled=false}
 }
 function stop(done=false){
@@ -388,13 +498,15 @@ function stop(done=false){
    const now=ctx.currentTime;
    try{run.bus.gain.cancelScheduledValues(now);run.bus.gain.setTargetAtTime(0,now,.01)}catch(_){}
    for(const o of run.nodes)try{o.stop(now+.035)}catch(_){}
-   setTimeout(()=>{for(const n of [...run.tracks,run.count,run.metro,run.bus])try{n.disconnect()}catch(_){}},100);
+   setTimeout(()=>{for(const n of [...run.tracks,run.count,run.metro,...run.rhythmGains.values(),run.drum,run.bus])try{n.disconnect()}catch(_){}},100);
  }
  resetUI();status(done?'Moi ben!':'Preparados?');
 }
 E.play.addEventListener('click',()=>r?stop():start());
 E.repeat.addEventListener('change',()=>{if(r)r.endCycle=E.repeat.checked?Infinity:Math.max(1,Math.floor(Math.max(0,currentBeat(r))/r.total)+1)});
 E.metro.addEventListener('change',()=>{if(r)smooth(r.metro,E.metro.checked?1:0)});
+E.rhythm.addEventListener('change',updateRhythm);
+E.drumVolume.addEventListener('input',updateRhythm);
 E.tempo.addEventListener('input',()=>E.tempoOut.textContent=E.tempo.value);
 E.master.addEventListener('input',()=>{E.masterOut.textContent=E.master.value+'%';smooth(master,Number(E.master.value)/100*.8)});
 E.zoom.addEventListener('click',()=>{const z=E.stage.classList.toggle('zoom');E.zoom.textContent=z?'Ver partitura completa':'Ampliar partitura';if(!z)E.scroll.scrollLeft=0;measureForce=-1});

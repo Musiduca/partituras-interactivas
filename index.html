@@ -1,5 +1,14 @@
 <!doctype html>
-<html lang="gl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reprodutor de partituras · A Guía Musical</title><link rel="stylesheet" href="style.css?v=guia5"></head>
+<html lang="gl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reprodutor de partituras · A Guía Musical</title><link rel="stylesheet" href="style.css?v=guia5"><style>
+#controls .rhythm-controls{grid-column:1/-1;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:6px 12px;background:#fff7e6;border:1px solid #e8d9b8;border-radius:10px;padding:6px 10px}
+#controls .rhythm-controls .field{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px}
+#controls .rhythm-controls select{width:100%;min-width:0;font-size:.92rem;padding:6px 8px;min-height:40px}
+#controls .rhythm-controls .slider{min-width:0}
+#controls .rhythm-controls .hint{grid-column:1/-1}
+#controls .rhythm-controls[hidden]{display:none!important}
+@media(max-width:680px){#controls .rhythm-controls{grid-template-columns:1fr}}
+@media(max-width:365px){#controls .rhythm-controls .field{grid-template-columns:1fr;gap:3px}}
+</style></head>
 <body><main>
 <div class="row between teacher-only"><h1>Reprodutor de partituras</h1><a class="button" href="editor.html" target="_blank" rel="noopener">Editor de partituras</a></div>
 <div class="panel white teacher-only"><div class="row between"><div class="file" style="border:0;padding:0;gap:4px"><label for="openFile">Abrir partitura AGM (.json)</label><input id="openFile" type="file" accept=".json,application/json"></div><button id="demo">Cargar exemplo</button></div></div>
@@ -17,6 +26,11 @@
     <div class="field"><label for="tempo">Velocidade (negras/min)</label><div class="slider"><input id="tempo" type="range" min="30" max="240" value="80"><output id="tempoOut" for="tempo">80</output></div></div>
     <div class="field"><label for="master">Volume xeral</label><div class="slider"><input id="master" type="range" min="0" max="100" value="70"><output id="masterOut" for="master">70%</output></div></div>
   </div>
+  <div id="drumPanel" class="rhythm-controls" hidden aria-label="Acompañamento rítmico">
+    <div class="field"><label for="rhythm">Acompañamento</label><select id="rhythm"><option value="none">Sen acompañamento</option></select></div>
+    <div class="field"><label for="drumVolume">Volume do ritmo</label><div class="slider"><input id="drumVolume" type="range" min="0" max="100" value="55"><output id="drumOut" for="drumVolume">55%</output></div></div>
+    <p id="rhythmHint" class="hint" hidden role="status"></p>
+  </div>
   <div id="voiceControls" class="grid grid3" style="margin-top:12px"></div>
 </section>
 <section class="panel sky guide-panel" id="guidePanel" hidden aria-label="Guía visual do instrumento">
@@ -33,7 +47,7 @@
 <div id="scoreBox" hidden>
   <div class="scroll-tools"><span id="meterHint" class="hint"></span><button id="zoom">Ampliar partitura</button></div>
   <div class="score-scroll" id="scroll"><div class="stage" id="stage"><img id="image" alt="Partitura musical"><div class="measure" id="measure" hidden></div><div class="cursor" id="cursor" hidden></div></div></div>
-  <details><summary>Como tocar</summary><p>Escolle as voces que queres escoitar, axusta os timbres e os volumes e preme Comezar. Se desactivas a túa voz, poderás practicala mentres o reprodutor toca as demais.</p><p>Escoitarás a conta de entrada antes do primeiro compás. Cambia a velocidade antes de comezar; podes modificar os timbres, volumes e voces mentres toca. Os timbres son aproximacións sintetizadas. Nas melodías compatibles, a guía visual indica a nota, a posición na frauta ou a tecla ou lámina. Nas partituras de dúas voces, podes seguir unha voz ou as dúas xuntas no piano, coas alturas orixinais. «Piano a dúas mans (voz 2 grave)» permite tocar co teclado, co rato ou cos dedos; só nese modo a segunda voz interprétase unha oitava máis grave para separar as mans.</p></details>
+  <details><summary>Como tocar</summary><p>Escolle as voces que queres escoitar, axusta os timbres e os volumes e preme Comezar. Se desactivas a túa voz, poderás practicala mentres o reprodutor toca as demais.</p><p>Escoitarás a conta de entrada antes do primeiro compás. Cambia a velocidade antes de comezar; podes modificar os timbres, volumes e voces mentres toca. Escolle un acompañamento rítmico compatible co compás e regula o seu volume. Se queres tocar só co ritmo, desactiva todas as voces. A conta de entrada segue soando aínda que desactives o metrónomo. Os timbres son aproximacións sintetizadas. O acompañamento de jazz ten swing; a melodía conserva o ritmo escrito. Nas melodías compatibles, a guía visual indica a nota, a posición na frauta ou a tecla ou lámina. Nas partituras de dúas voces, podes seguir unha voz ou as dúas xuntas no piano, coas alturas orixinais. «Piano a dúas mans (voz 2 grave)» permite tocar co teclado, co rato ou cos dedos; só nese modo a segunda voz interprétase unha oitava máis grave para separar as mans.</p></details>
 </div>
 <noscript>Activa JavaScript para que funcione o reprodutor.</noscript>
-</main><script src="core.js"></script><script src="demo.js"></script><script src="player.js?v=guia6"></script></body></html>
+</main><script src="core.js"></script><script src="demo.js"></script><script src="player.js?v=ritmos7"></script></body></html>
