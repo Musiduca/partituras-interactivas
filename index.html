@@ -60,4 +60,54 @@
   <details><summary>Como tocar</summary><p>Escolle as voces que queres escoitar, axusta os timbres e os volumes e preme Comezar. Se desactivas a túa voz, poderás practicala mentres o reprodutor toca as demais.</p><p>Escoitarás a conta de entrada antes do primeiro compás. Cambia a velocidade antes de comezar; podes modificar os timbres, volumes e voces mentres toca. Escolle un acompañamento rítmico compatible co compás e regula o seu volume. Se queres tocar só co ritmo, desactiva todas as voces. A conta de entrada segue soando aínda que desactives o metrónomo. O xilófono emprega mostras do instrumento virtual de A Guía Musical, cun timbre de madeira máis cálido. Os demais timbres son aproximacións sintetizadas. «Seguir compás» mantén a liña que soa centrada nunha ventá; desactívao para ver toda a partitura. Podes ampliala e desprazala dentro da ventá. O acompañamento de jazz ten swing; a melodía conserva o ritmo escrito. Nas melodías compatibles, a guía visual indica a nota, a posición na frauta ou a tecla ou lámina. Nas partituras de dúas voces, podes seguir unha voz ou as dúas xuntas no piano, coas alturas orixinais. «Piano a dúas mans (voz 2 grave)» permite tocar co teclado, co rato ou cos dedos; só nese modo a segunda voz interprétase unha oitava máis grave para separar as mans.</p></details>
 </div>
 <noscript>Activa JavaScript para que funcione o reprodutor.</noscript>
-</main><script src="core.js?v=xylo-mostras4"></script><script src="demo.js"></script><script src="player.js?v=xylo-mostras4"></script></body></html>
+</main><script src="core.js?v=xylo-mostras4"></script><script src="demo.js"></script><script src="player.js?v=xylo-mostras4"></script>
+<script>
+/* A Guía Musical: altura automática cando o reprodutor está dentro do blog. */
+(function () {
+  'use strict';
+  if (window.parent === window) return;
+  const BLOG = 'https://aguiamusical.blogspot.com';
+  const TYPE = 'agm-score-height-v1';
+  const REQUEST = 'agm-score-height-request-v1';
+  const main = document.querySelector('main');
+  if (!main) return;
+
+  let destination = '';
+  try {
+    if (new URL(document.referrer).origin === BLOG) destination = BLOG;
+  } catch (_) {}
+  let ticket = 0, last = -1;
+  function report() {
+    ticket = 0;
+    if (!destination || main.getBoundingClientRect().width < 100) return;
+    const controls = document.getElementById('controls');
+    const error = document.getElementById('error');
+    // Non encoller a xanela mentres a partitura aínda está cargando.
+    if (controls && controls.hidden && (!error || error.hidden)) return;
+    // Medir o contido, non document.scrollHeight (que inclúe a altura do iframe).
+    const height = Math.max(100, Math.ceil(main.getBoundingClientRect().bottom + window.scrollY) + 10);
+    if (!Number.isFinite(height) || height > 60000 || height === last) return;
+    last = height;
+    window.parent.postMessage({type: TYPE, height}, destination);
+  }
+  function schedule(force) {
+    if (force === true) last = -1;
+    if (!ticket) ticket = requestAnimationFrame(report);
+  }
+  window.addEventListener('message', function (event) {
+    if (event.source !== window.parent || event.origin !== BLOG ||
+        !event.data || event.data.type !== REQUEST) return;
+    destination = event.origin;
+    schedule(true);
+  });
+  if (typeof ResizeObserver === 'function') new ResizeObserver(function () { schedule(); }).observe(main);
+  else new MutationObserver(function () { schedule(); }).observe(main, {childList:true, subtree:true, attributes:true});
+  window.addEventListener('resize', function () { schedule(); });
+  window.addEventListener('load', function () { schedule(true); });
+  window.addEventListener('pageshow', function () { schedule(true); });
+  document.addEventListener('toggle', function () { schedule(); }, true);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { schedule(); });
+  schedule(true);
+})();
+</script>
+</body></html>
